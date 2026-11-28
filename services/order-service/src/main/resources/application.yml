@@ -1,0 +1,60 @@
+spring:
+  application.name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/order_db}
+    username: ${DB_USER:namthang}
+    password: ${DB_PASSWORD:namthang}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:3}
+      minimum-idle: ${DB_MIN_IDLE:1}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:10000}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  sql:
+    # Run the idempotent PostgreSQL repair on hosted databases as well as locally.
+    init:
+      mode: always
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:namthang-dev-secret-change-me}
+
+services:
+  catalog-base-url: ${CATALOG_SERVICE_URL:http://localhost:8082}
+  inventory-base-url: ${INVENTORY_SERVICE_URL:http://localhost:8084}
+  # Chỉ là lưới an toàn cho Render khi biến INVENTORY_SERVICE_URL chưa được khai báo.
+  # Biến INVENTORY_SERVICE_URL vẫn luôn được ưu tiên và nên được đặt ở dashboard Render.
+  inventory-render-fallback-url: ${INVENTORY_RENDER_FALLBACK_URL:https://namthang-inventory.onrender.com}
+  loyalty-base-url: ${LOYALTY_SERVICE_URL:http://localhost:8085}
+  identity-base-url: ${IDENTITY_SERVICE_URL:http://localhost:8081}
+
+kafka:
+  security:
+    protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+    sasl-mechanism: ${KAFKA_SASL_MECHANISM:}
+    sasl-jaas-config: ${KAFKA_SASL_JAAS_CONFIG:}
+    ssl-truststore-location: ${KAFKA_SSL_TRUSTSTORE_LOCATION:}
+    ssl-truststore-certificates: ${KAFKA_SSL_TRUSTSTORE_CERTIFICATES:}
+    ssl-truststore-type: ${KAFKA_SSL_TRUSTSTORE_TYPE:PEM}
+  topics:
+    order-events: namthang.order-events
+    table-events: namthang.table-events
+
+server.port: ${PORT:8083}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

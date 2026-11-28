@@ -1,0 +1,48 @@
+.memory-date {
+  position: relative;
+}
+
+.memory-date-hint {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 34px;
+  overflow: hidden;
+  color: #9a8173;
+  font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-tools .memory-date > input {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.memory-date-hint + input {
+  color: transparent;
+  caret-color: #5b4032;
+}
+/* Khi mở date picker, không để nhãn gợi ý phủ lên các phần ngày/tháng/năm native.
+   Nếu chưa chọn gì và rời focus thì nhãn sẽ hiện lại, giữ giao diện gọn gàng. */
+.memory-date:focus-within .memory-date-hint { display: none; }
+.memory-date:focus-within > input { color: #5b4032; }
+
+.memory-tools .memory-date-picker {
+  display: grid;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 8px;
+  color: #8f5a45;
+  transition: background .18s ease, color .18s ease;
+}
+
+.memory-tools .memory-date-picker:hover,
+.memory-tools .memory-date-picker:focus-visible {
+  background: #f2e5dc;
+  color: #573c2e;
+}

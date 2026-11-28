@@ -1,0 +1,104 @@
+.checkout-page .panel h2 { display: flex; align-items: center; gap: 8px; }
+
+.order-type-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.order-type-picker button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 14px 14px 12px; border: 1.5px solid #e2d3c7; border-radius: 14px; background: #fffaf6; color: #684b3a; text-align: left; transition: .18s ease; }
+.order-type-picker button svg { color: #bd7a3e; flex: 0 0 auto; }
+.order-type-picker button span { display: grid; gap: 3px; }
+.order-type-picker button b { font-size: 13.5px; font-weight: 800; }
+.order-type-picker button small { color: #9a7866; font-size: 11px; line-height: 1.4; }
+.order-type-picker button:hover { border-color: #d9b48a; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(93,60,35,.1); }
+.order-type-picker button.selected { border-color: #5a4032; background: #5a4032; color: #fff; box-shadow: 0 10px 22px rgba(58,38,26,.22); }
+.order-type-picker button.selected svg { color: #f2c79a; }
+.order-type-picker button.selected small { color: #e6d5c8; }
+
+.payment-methods { display: grid; gap: 9px; margin: 16px 0; padding-top: 15px; border-top: 1px solid #eee1d7; }
+.payment-methods > span { color: #705446; font-size: 12px; font-weight: 800; }
+.payment-methods > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.payment-methods button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 58px; border: 1.5px solid #e2d3c7; border-radius: 12px; background: #fffaf6; color: #684b3a; font-size: 11.5px; font-weight: 800; padding: 8px 4px; transition: .18s ease; }
+.payment-methods button svg { color: #a5765a; }
+.payment-methods button:hover { border-color: #d9b48a; }
+.payment-methods button.selected { border-color: #5a4032; background: #5a4032; color: #fff; }
+.payment-methods button.selected svg { color: #f2c79a; }
+.payment-methods button em { position: absolute; top: -7px; right: -6px; padding: 2px 6px; border-radius: 20px; background: #d9663f; color: #fff; font-size: 8px; font-style: normal; font-weight: 800; }
+.payment-methods small { color: #9a7866; font-size: 11px; line-height: 1.45; }
+
+/* Thẻ tổng thanh toán: tách bạch phần khuyến mãi, số tiền và phương thức thanh toán. */
+.checkout-summary { position:relative; padding:22px; border:1px solid #e7d9cf; border-radius:20px; background:linear-gradient(150deg,#fffefa 0%,#fffaf6 68%,#f8f0ea 100%); box-shadow:0 16px 34px rgba(67,41,27,.09); }
+.checkout-table-verification { position:absolute; z-index:5; inset:0; display:grid; align-content:center; justify-items:center; gap:9px; padding:30px; border-radius:20px; background:rgb(255 253 250 / 88%); color:#5b4032; text-align:center; backdrop-filter:blur(3px); }
+.checkout-table-verification svg { animation:checkout-spin .8s linear infinite; }
+.checkout-table-verification b { font-size:14px; }
+.checkout-table-verification small { max-width:270px; color:#896d5c; font-size:11.5px; line-height:1.5; }
+.checkout-summary .cart-title { justify-content:space-between; margin-bottom:17px; }
+.checkout-summary .cart-title > div:first-child { display:grid; gap:4px; }
+.checkout-summary .cart-title > div:first-child > span { color:#a0674b; font-size:9px; font-weight:900; letter-spacing:1.25px; }
+.checkout-summary .cart-title h3 { color:#37261f; font:800 22px/1.05 Georgia,serif; }
+.checkout-summary-count { padding:6px 9px; border:1px solid #ead7c9; border-radius:999px; background:#fff; color:#876451; font-size:10px; font-weight:800; white-space:nowrap; }
+.checkout-summary .promo-box { align-items:center; gap:9px; margin:0 0 14px; padding:5px 5px 5px 12px; border:1px solid #e4d7cd; border-radius:12px; background:#fff; color:#a36b50; }
+.checkout-summary .promo-box input { height:36px; min-width:0; padding:0; border:0; outline:0; background:transparent; color:#50392e; font:600 12px var(--sans); }
+.checkout-summary .promo-box input::placeholder { color:#aa998e; }
+.checkout-summary .promo-box button { flex:0 0 auto; height:36px; padding:0 13px; border-radius:8px; background:#f1e6dc; color:#654739; font-size:11px; font-weight:850; transition:.18s ease; }
+.checkout-summary .promo-box button:hover { background:#5a4032; color:#fffaf6; }
+.checkout-summary-row { align-items:center; min-height:34px; padding:0; border:0; color:#8b776b; }
+.checkout-summary-row b { color:#4c352a; font-size:13px; }
+.checkout-summary-row + .checkout-summary-row { margin-top:2px; }
+.checkout-summary-row.checkout-discount b { color:#a55240; }
+.checkout-summary .checkout-grand-total { min-height:58px; margin-top:11px; padding:0 14px; border:1px solid #ead7c9; border-radius:13px; background:#fff; color:#594034; }
+.checkout-summary .checkout-grand-total span { font-size:12px; font-weight:800; }
+.checkout-summary .checkout-grand-total b { color:#543629; font:800 21px Georgia,serif; }
+.checkout-summary .payment-methods { gap:12px; margin:20px 0 0; padding-top:18px; border-top:1px dashed #dfcfc3; }
+.checkout-summary .payment-methods-heading { display:flex; align-items:baseline; justify-content:space-between; }
+.checkout-summary .payment-methods-heading > span { color:#5d4538; font-size:12px; font-weight:850; }
+.checkout-summary .payment-methods-heading > small { color:#a28c7e; font-size:10px; }
+.checkout-summary .payment-methods > div:not(.payment-methods-heading):not(.payment-note) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.checkout-summary .payment-methods button { min-height:78px; gap:7px; padding:10px 6px; border:1px solid #e5d7cd; border-radius:13px; background:#fff; color:#725747; font-size:11px; }
+.checkout-summary .payment-methods button span { white-space:nowrap; }
+.checkout-summary .payment-methods button > svg:first-child { color:#ad7055; }
+.checkout-summary .payment-methods button > svg:last-child { position:absolute; top:7px; right:7px; color:#fff7f1; }
+.checkout-summary .payment-methods button:hover { transform:translateY(-2px); border-color:#c98a6a; box-shadow:0 6px 14px rgba(80,48,30,.08); }
+.checkout-summary .payment-methods button.selected { border-color:#5a4032; background:#5a4032; color:#fffaf6; box-shadow:0 8px 16px rgba(66,39,27,.16); }
+.checkout-summary .payment-methods button.selected > svg:first-child { color:#f1c49d; }
+.checkout-summary .payment-note { display:flex; align-items:center; min-height:52px; padding:10px 13px; border-left:3px solid #d2a184; border-radius:10px; background:#f6ede7; }
+.checkout-summary .payment-note small { display:block; color:#896d5c; font-size:11px; line-height:1.45; }
+.checkout-button-spinner { animation:checkout-spin .8s linear infinite; }
+.checkout-summary > .primary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; margin-top:18px; border-radius:13px; background:linear-gradient(135deg,#624535,#3f2b21); box-shadow:0 10px 20px rgba(58,35,25,.18); font-size:13px; letter-spacing:.1px; }
+.checkout-summary > .primary:hover:not(:disabled) { filter:brightness(1.08); transform:translateY(-1px); }
+.checkout-summary > .primary:disabled { cursor:wait; opacity:.78; }
+.checkout-summary .payment-methods button:disabled { cursor:wait; opacity:.58; transform:none; box-shadow:none; }
+@keyframes checkout-spin { to { transform:rotate(360deg); } }
+
+.loyalty-panel { background: linear-gradient(155deg, #fffaf6, #fcf1e4); border-color: #ecd6bd; }
+.loyalty-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.loyalty-toggle-row b { display: block; font-size: 14px; color: #5a4032; }
+.loyalty-toggle-row small { display: block; color: #9a7866; font-size: 11.5px; margin-top: 2px; }
+.switch { position: relative; flex: 0 0 auto; width: 44px; height: 26px; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch-track { display: block; width: 44px; height: 26px; border-radius: 999px; background: #e2d3c7; transition: .18s ease; }
+.switch-thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); transition: .18s ease; }
+.switch input:checked + .switch-track { background: #5a4032; }
+.switch input:checked + .switch-track .switch-thumb { transform: translateX(18px); }
+.switch input:disabled + .switch-track { opacity: .5; cursor: not-allowed; }
+.loyalty-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #ecd6bd; }
+.loyalty-stepper button { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1.5px solid #e2d3c7; color: #5a4032; font-size: 18px; font-weight: 800; display: grid; place-items: center; }
+.loyalty-stepper button:disabled { opacity: .35; }
+.loyalty-stepper button:not(:disabled):hover { border-color: #5a4032; }
+.loyalty-stepper > div { text-align: center; min-width: 110px; }
+.loyalty-stepper > div b { display: block; font-size: 15px; color: #5a4032; }
+.loyalty-stepper > div small { color: #9a7866; font-size: 11.5px; }
+
+@media (max-width: 640px) { .checkout-summary .payment-methods > div:not(.payment-methods-heading):not(.payment-note) { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 480px) { .order-type-picker, .payment-methods > div { grid-template-columns: 1fr; } .checkout-summary .payment-methods > div:not(.payment-methods-heading):not(.payment-note) { grid-template-columns:repeat(2,1fr); } .order-type-picker button { flex-direction: row; align-items: center; gap: 12px; min-height: auto; padding: 12px 14px; } }
+
+/* Thẻ xác nhận bàn tự động (không cần khách gõ/bấm xác nhận lại mã bàn đã biết). */
+.table-confirmed-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid #d7ead9; border-radius: 12px; background: #f3fbf4; }
+.table-confirmed-card .ok { margin: 0; }
+.table-change-link { flex: 0 0 auto; font-size: 12px; white-space: nowrap; }
+
+/* Chọn nhanh 1 địa chỉ đã lưu trong Sổ địa chỉ (trang Tài khoản) ngay tại bước thanh toán,
+   thay vì chỉ gõ tay — đồng bộ với địa chỉ mặc định đang hiển thị trong Sổ địa chỉ. */
+.saved-address-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.saved-address-pill { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12.5px; color: var(--ink, #3c2b22); cursor: pointer; transition: .15s ease; }
+.saved-address-pill svg { color: #c99a6f; }
+.saved-address-pill span { color: var(--muted); }
+.saved-address-pill:hover { border-color: #c99a6f; }
+.saved-address-pill.selected { border-color: #8d4e38; background: #fdf8f2; box-shadow: 0 0 0 1px #8d4e38 inset; }
+.saved-address-field small { display: block; margin-top: 8px; }

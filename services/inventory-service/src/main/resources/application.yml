@@ -1,0 +1,53 @@
+spring:
+  application.name: inventory-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/inventory_db}
+    username: ${DB_USER:namthang}
+    password: ${DB_PASSWORD:namthang}
+    hikari:
+      # Giảm từ 3 xuống 2 để cả 6 service (identity/catalog/order giữ 3, inventory/
+      # loyalty/ai dùng 2) cộng lại vừa đúng ngân sách 15 connection của Supabase Session
+      # Pooler Free — inventory ít bị gọi hơn identity/order/catalog trong 3 luồng người
+      # dùng phản ánh chậm (đăng nhập/đặt hàng/thanh toán).
+      maximum-pool-size: ${DB_POOL_SIZE:2}
+      minimum-idle: ${DB_MIN_IDLE:1}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:10000}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:namthang-dev-secret-change-me}
+
+services:
+  identity-base-url: ${IDENTITY_SERVICE_URL:http://localhost:8081}
+
+kafka:
+  security:
+    protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+    sasl-mechanism: ${KAFKA_SASL_MECHANISM:}
+    sasl-jaas-config: ${KAFKA_SASL_JAAS_CONFIG:}
+    ssl-truststore-location: ${KAFKA_SSL_TRUSTSTORE_LOCATION:}
+    ssl-truststore-certificates: ${KAFKA_SSL_TRUSTSTORE_CERTIFICATES:}
+    ssl-truststore-type: ${KAFKA_SSL_TRUSTSTORE_TYPE:PEM}
+  topics:
+    inventory-events: namthang.inventory-events
+
+server.port: ${PORT:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

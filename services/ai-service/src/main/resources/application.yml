@@ -1,0 +1,54 @@
+spring:
+  application.name: ai-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ai_db}
+    username: ${DB_USER:namthang}
+    password: ${DB_PASSWORD:namthang}
+    hikari:
+      # Trước đây KHÔNG đặt (mặc định Spring Boot là 10) — xem ghi chú tương tự ở
+      # loyalty-service/application.yml.
+      maximum-pool-size: ${DB_POOL_SIZE:2}
+      minimum-idle: ${DB_MIN_IDLE:1}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:10000}
+  sql:
+    init:
+      mode: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:namthang-dev-secret-change-me}
+
+services:
+  catalog-base-url: ${CATALOG_SERVICE_URL:http://localhost:8082}
+  order-base-url: ${ORDER_SERVICE_URL:http://localhost:8083}
+  # MỚI: dùng bởi LoyaltyClient để trợ lý AI tra điểm tích luỹ thật của khách (tool
+  # check_loyalty_points trong RagService). Cần đặt biến môi trường LOYALTY_SERVICE_URL trên
+  # Render trỏ tới loyalty-service (ví dụ https://namthang-loyalty.onrender.com) để tool này
+  # hoạt động ở production.
+  loyalty-base-url: ${LOYALTY_SERVICE_URL:http://localhost:8085}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.0-flash}
+
+voyage:
+  api-key: ${VOYAGE_API_KEY:}
+  model: ${VOYAGE_MODEL:voyage-3-lite}
+
+ai:
+  # Chu kỳ đồng bộ menu/khuyến mãi -> knowledge_chunks (mili-giây). 5 phút đủ nhanh cho demo
+  # đồ án (đổi giá/thêm món sẽ phản ánh vào RAG trong tối đa 5 phút) mà không gọi API embedding
+  # quá dày.
+  sync-interval-ms: ${AI_SYNC_INTERVAL_MS:300000}
+  retrieval-top-k: ${AI_RETRIEVAL_TOP_K:6}
+
+server.port: ${PORT:8087}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
